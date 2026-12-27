@@ -1,0 +1,6 @@
+{
+  "skill_id": "portable-dustbin",
+  "map_id": "studio_lab",
+  "ticks": 80,
+  "assert_no_error": true
+}

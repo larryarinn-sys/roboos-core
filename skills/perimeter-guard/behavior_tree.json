@@ -1,0 +1,43 @@
+{
+  "schema_version": "2.0",
+  "id": "perimeter-guard",
+  "name": "Perimeter Guard",
+  "description": "Patrols outer room edges continuously and alerts when User enters restricted zone.",
+  "required_capabilities": [
+    "planar_navigation",
+    "obstacle_avoidance",
+    "user_tracking",
+    "status_led"
+  ],
+  "blackboard_defaults": {},
+  "root": {
+    "id": "root_perimeter_guard",
+    "type": "Parallel",
+    "name": "Perimeter Guard",
+    "params": {"policy": "require_one"},
+    "children": [
+      {
+        "id": "sel_intruder_watch",
+        "type": "Selector",
+        "children": [
+          {
+            "id": "seq_intruder_alert",
+            "type": "Sequence",
+            "children": [
+              {"id": "cond_intruder", "type": "Condition", "condition": "user_in_restricted_zone"},
+              {"id": "act_alert_led", "type": "Action", "action": "set_led", "params": {"color": "red"}},
+              {"id": "act_alert_say", "type": "Action", "action": "say", "params": {"text": "INTRUDER ALERT!", "every_s": 1.2}}
+            ]
+          },
+          {"id": "act_guard_led_ok", "type": "Action", "action": "set_led", "params": {"color": "green"}}
+        ]
+      },
+      {
+        "id": "act_patrol_perim",
+        "type": "Action",
+        "action": "patrol_perimeter",
+        "params": {"speed": 0.82, "margin": 0.9}
+      }
+    ]
+  }
+}

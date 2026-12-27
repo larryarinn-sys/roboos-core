@@ -1,0 +1,114 @@
+{
+  "schema_version": "2.0",
+  "id": "autonomous-sweeper",
+  "name": "Autonomous Sweeper",
+  "description": "Collects all trash items in the room via A* navigation, then parks at the charging dock.",
+  "required_capabilities": [
+    "planar_navigation",
+    "obstacle_avoidance",
+    "item_collection",
+    "auto_docking"
+  ],
+  "blackboard_defaults": {},
+  "root": {
+    "id": "root_autonomous_sweeper",
+    "type": "Selector",
+    "name": "Autonomous Sweeper",
+    "children": [
+      {
+        "id": "seq_sw_low_batt",
+        "type": "Sequence",
+        "name": "Auto-Dock (< 20%)",
+        "children": [
+          {
+            "id": "sel_sw_dock_needed",
+            "type": "Selector",
+            "children": [
+              {"id": "cond_sw_batt_low", "type": "Condition", "condition": "battery_below", "params": {"threshold": 20.0}},
+              {
+                "id": "seq_sw_finish_charge",
+                "type": "Sequence",
+                "children": [
+                  {"id": "cond_sw_docked_chg", "type": "Condition", "condition": "is_docked"},
+                  {"id": "cond_sw_not_full", "type": "Condition", "condition": "battery_below", "params": {"threshold": 90.0}},
+                  {"id": "cond_sw_more_trash", "type": "Condition", "condition": "trash_detected"}
+                ]
+              }
+            ]
+          },
+          {"id": "act_sw_chg_led", "type": "Action", "action": "set_led", "params": {"color": "blue"}},
+          {
+            "id": "sel_sw_chg_or_nav",
+            "type": "Selector",
+            "children": [
+              {
+                "id": "seq_sw_charging",
+                "type": "Sequence",
+                "children": [
+                  {"id": "cond_sw_at_dock", "type": "Condition", "condition": "is_docked"},
+                  {"id": "act_sw_chg_stop", "type": "Action", "action": "stop"}
+                ]
+              },
+              {"id": "act_sw_chg_nav", "type": "Action", "action": "navigate_to_dock", "params": {"speed": 0.85}}
+            ]
+          }
+        ]
+      },
+      {
+        "id": "seq_sw_bin_full",
+        "type": "Sequence",
+        "children": [
+          {"id": "cond_sw_bin_full", "type": "Condition", "condition": "bin_full"},
+          {"id": "act_sw_full_led", "type": "Action", "action": "set_led", "params": {"color": "amber"}},
+          {"id": "act_sw_full_stop", "type": "Action", "action": "stop"}
+        ]
+      },
+      {
+        "id": "seq_sw_pickup",
+        "type": "Sequence",
+        "children": [
+          {"id": "cond_sw_pickup", "type": "Condition", "condition": "trash_within_pickup", "params": {"radius": 0.68}},
+          {"id": "act_sw_collect", "type": "Action", "action": "collect_item"},
+          {"id": "act_sw_pickup_led", "type": "Action", "action": "set_led", "params": {"color": "cyan"}}
+        ]
+      },
+      {
+        "id": "seq_sw_goto_trash",
+        "type": "Sequence",
+        "children": [
+          {"id": "cond_sw_has_trash", "type": "Condition", "condition": "trash_detected"},
+          {"id": "act_sw_go_led", "type": "Action", "action": "set_led", "params": {"color": "green"}},
+          {
+            "id": "act_sw_nav_trash",
+            "type": "Action",
+            "action": "navigate_to_target",
+            "params": {"target": "nearest_trash", "speed": 0.88}
+          }
+        ]
+      },
+      {
+        "id": "sel_sw_done_dock",
+        "type": "Selector",
+        "children": [
+          {
+            "id": "seq_sw_done_docked",
+            "type": "Sequence",
+            "children": [
+              {"id": "cond_sw_done_docked", "type": "Condition", "condition": "is_docked"},
+              {"id": "act_sw_done_led", "type": "Action", "action": "set_led", "params": {"color": "blue"}},
+              {"id": "act_sw_done_stop", "type": "Action", "action": "stop"}
+            ]
+          },
+          {
+            "id": "seq_sw_return_dock",
+            "type": "Sequence",
+            "children": [
+              {"id": "act_sw_ret_led", "type": "Action", "action": "set_led", "params": {"color": "cyan"}},
+              {"id": "act_sw_ret_nav", "type": "Action", "action": "navigate_to_dock", "params": {"speed": 0.70}}
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

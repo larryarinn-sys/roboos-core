@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RoboOS 2.0 — Physical AI Operating System</title>
+  <meta name="description" content="RoboOS 2.0: Hardware-agnostic Physical AI Operating System with Layer 0 Safety Kernel, Behavior Trees, Robot Manifests, and .roboskill packages." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230f151d'/><text x='16' y='22' text-anchor='middle' font-family='monospace' font-weight='bold' font-size='18' fill='%2322d3ee'>R</text></svg>" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body class="bg-[#080c11] text-[#e2e8f0] font-sans antialiased overflow-hidden selection:bg-cyan-500/30 selection:text-cyan-100">
+  <div id="root" class="h-screen w-screen flex flex-col overflow-hidden"></div>
+  <script type="module" src="/static/src/main.js"></script>
+</body>
+</html>

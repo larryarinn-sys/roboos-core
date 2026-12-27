@@ -1,0 +1,55 @@
+schema_version: "2.0"
+robot_id: "dustbin-bot-v1"
+name: "RoboOS Portable Dustbin"
+description: "Indoor 2WD differential-drive autonomous dustbin with 270° LiDAR and vacuum intake."
+urdf_ref: null
+
+kinematics:
+  type: "differential_drive"
+  footprint_radius_m: 0.28
+  wheel_base_m: 0.34
+  max_climb_height_m: 0.015
+
+capabilities:
+  - "planar_navigation"
+  - "obstacle_avoidance"
+  - "item_collection"
+  - "user_tracking"
+  - "auto_docking"
+  - "status_led"
+  - "speech_bubble"
+
+sensors:
+  - id: "lidar_2d"
+    type: "lidar_2d"
+    fov_deg: 270.0
+    max_range_m: 5.5
+    ros2_topic: "/scan"
+  - id: "rear_sonar"
+    type: "ultrasonic"
+    max_range_m: 4.0
+  - id: "bin_sensor"
+    type: "bin_weight"
+    max_items: 8
+  - id: "battery_monitor"
+    type: "battery"
+
+actuators:
+  - id: "base_wheels"
+    type: "drive_base"
+    ros2_topic: "/cmd_vel"
+  - id: "vacuum_intake"
+    type: "intake"
+    pickup_radius_m: 0.72
+  - id: "chassis_led"
+    type: "rgb_led"
+
+safety_limits:
+  max_linear_speed_mps: 2.25
+  max_reverse_speed_mps: 1.0
+  max_angular_speed_deg_s: 180.0
+  max_turn_per_tick_deg: 35.0
+  min_obstacle_stop_m: 0.22
+  watchdog_timeout_ms: 500
+  critical_battery_dock_pct: 10.0
+  geofence_margin_m: 0.28

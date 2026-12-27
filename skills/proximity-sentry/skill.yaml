@@ -1,0 +1,23 @@
+schema_version: "2.0"
+id: "proximity-sentry"
+name: "Proximity Sentry"
+version: "1.0.0"
+author: "roboos-core"
+description: "Acts as a stationary sentry that tracks User beacon bearing and triggers a red alert within 2.0m."
+tags: ["watch", "sentry", "security"]
+
+requirements:
+  kinematics: ["differential_drive", "mecanum"]
+  capabilities: ["user_tracking", "status_led"]
+  sensors: ["lidar_2d"]
+  actuators: ["drive_base", "rgb_led"]
+
+permissions:
+  - "navigation"
+
+safety_overrides:
+  max_linear_speed_mps: 1.0
+
+entrypoint:
+  behavior_tree: "behavior_tree.json"
+  script_hook: null

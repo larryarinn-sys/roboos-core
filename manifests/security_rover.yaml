@@ -1,0 +1,56 @@
+schema_version: "2.0"
+robot_id: "security-rover-v1"
+name: "RoboOS Security Rover"
+description: "Differential-drive autonomous patrol rover with RGB-D vision, siren LED, and intrusion monitoring."
+urdf_ref: null
+
+kinematics:
+  type: "differential_drive"
+  footprint_radius_m: 0.32
+  wheel_base_m: 0.42
+  max_climb_height_m: 0.030
+
+capabilities:
+  - "planar_navigation"
+  - "obstacle_avoidance"
+  - "user_tracking"
+  - "auto_docking"
+  - "status_led"
+  - "speech_bubble"
+  - "intrusion_detection"
+
+sensors:
+  - id: "lidar_2d"
+    type: "lidar_2d"
+    fov_deg: 270.0
+    max_range_m: 6.5
+    ros2_topic: "/scan"
+  - id: "front_rgbd"
+    type: "rgbd_camera"
+    fov_deg: 87.0
+    max_range_m: 5.0
+    ros2_topic: "/camera/depth"
+  - id: "chassis_imu"
+    type: "imu"
+    ros2_topic: "/imu/data"
+  - id: "battery_monitor"
+    type: "battery"
+
+actuators:
+  - id: "base_wheels"
+    type: "drive_base"
+    ros2_topic: "/cmd_vel"
+  - id: "siren_led"
+    type: "rgb_led"
+  - id: "alarm_speaker"
+    type: "audio"
+
+safety_limits:
+  max_linear_speed_mps: 2.50
+  max_reverse_speed_mps: 1.2
+  max_angular_speed_deg_s: 200.0
+  max_turn_per_tick_deg: 40.0
+  min_obstacle_stop_m: 0.28
+  watchdog_timeout_ms: 400
+  critical_battery_dock_pct: 15.0
+  geofence_margin_m: 0.32

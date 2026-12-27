@@ -1,0 +1,21 @@
+{
+  "schema_version": "2.0",
+  "id": "proximity-sentry",
+  "name": "Proximity Sentry",
+  "description": "Holds position, tracks User bearing, and warns if User approaches within 2.0m.",
+  "required_capabilities": [
+    "user_tracking",
+    "status_led"
+  ],
+  "blackboard_defaults": {},
+  "root": {
+    "id": "act_proximity_sentry",
+    "type": "Action",
+    "name": "Proximity Sentry",
+    "action": "sentry_watch",
+    "params": {
+      "alert_distance": 2.0,
+      "led_idle": "cyan"
+    }
+  }
+}

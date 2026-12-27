@@ -1,0 +1,31 @@
+{
+  "schema_version": "2.0",
+  "id": "square-patrol",
+  "name": "Square Patrol",
+  "description": "Traces a steady square patrol route with LiDAR collision reflex.",
+  "required_capabilities": [
+    "planar_navigation",
+    "obstacle_avoidance"
+  ],
+  "blackboard_defaults": {},
+  "root": {
+    "id": "seq_square_patrol",
+    "type": "Sequence",
+    "name": "Square Patrol",
+    "children": [
+      {"id": "act_sq_led", "type": "Action", "action": "set_led", "params": {"color": "cyan"}},
+      {
+        "id": "act_sq_motion",
+        "type": "Action",
+        "action": "patrol_polygon",
+        "params": {
+          "sides": 4,
+          "turn_deg": 90.0,
+          "side_ticks": 34,
+          "speed": 0.72,
+          "avoid_distance": 0.68
+        }
+      }
+    ]
+  }
+}

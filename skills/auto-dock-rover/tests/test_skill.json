@@ -1,0 +1,6 @@
+{
+  "skill_id": "auto-dock-rover",
+  "map_id": "studio_lab",
+  "ticks": 80,
+  "assert_no_error": true
+}

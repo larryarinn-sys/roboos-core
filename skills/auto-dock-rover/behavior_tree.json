@@ -1,0 +1,65 @@
+{
+  "schema_version": "2.0",
+  "id": "auto-dock-rover",
+  "name": "Auto-Dock Rover",
+  "description": "Autonomous obstacle-avoiding explorer with automatic 35% battery threshold docking.",
+  "required_capabilities": [
+    "planar_navigation",
+    "obstacle_avoidance",
+    "auto_docking"
+  ],
+  "blackboard_defaults": {},
+  "root": {
+    "id": "root_auto_dock_rover",
+    "type": "Selector",
+    "name": "Auto-Dock Rover",
+    "children": [
+      {
+        "id": "seq_rover_auto_dock",
+        "type": "Sequence",
+        "children": [
+          {
+            "id": "sel_rover_charge_need",
+            "type": "Selector",
+            "children": [
+              {"id": "cond_rover_batt_low", "type": "Condition", "condition": "battery_below", "params": {"threshold": 35.0}},
+              {
+                "id": "seq_rover_finish_charge",
+                "type": "Sequence",
+                "children": [
+                  {"id": "cond_rover_is_docked", "type": "Condition", "condition": "is_docked"},
+                  {"id": "cond_rover_not_full", "type": "Condition", "condition": "battery_below", "params": {"threshold": 99.0}}
+                ]
+              }
+            ]
+          },
+          {"id": "act_rover_dock_led", "type": "Action", "action": "set_led", "params": {"color": "blue"}},
+          {
+            "id": "sel_rover_charge_or_nav",
+            "type": "Selector",
+            "children": [
+              {
+                "id": "seq_rover_charging",
+                "type": "Sequence",
+                "children": [
+                  {"id": "cond_rover_docked_now", "type": "Condition", "condition": "is_docked"},
+                  {"id": "act_rover_dock_stop", "type": "Action", "action": "stop"},
+                  {"id": "act_rover_dock_say", "type": "Action", "action": "say", "params": {"text": "Charging...", "every_s": 1.5}}
+                ]
+              },
+              {"id": "act_rover_nav_dock", "type": "Action", "action": "navigate_to_dock", "params": {"speed": 0.85}}
+            ]
+          }
+        ]
+      },
+      {
+        "id": "seq_rover_explore",
+        "type": "Sequence",
+        "children": [
+          {"id": "act_rover_exp_led", "type": "Action", "action": "set_led", "params": {"color": "green"}},
+          {"id": "act_rover_explore_move", "type": "Action", "action": "explore_avoid", "params": {"speed": 0.75, "avoid_distance": 0.78}}
+        ]
+      }
+    ]
+  }
+}

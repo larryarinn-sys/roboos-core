@@ -1,0 +1,25 @@
+schema_version: "2.0"
+id: "autonomous-sweeper"
+name: "Autonomous Sweeper"
+version: "1.0.0"
+author: "roboos-core"
+description: "Plans collision-free A* paths through doorways and around tables to collect every trash item, then returns to dock."
+tags: ["cleaning", "autonomous", "astar", "flagship"]
+
+requirements:
+  kinematics: ["differential_drive", "mecanum"]
+  capabilities: ["planar_navigation", "item_collection"]
+  sensors: ["lidar_2d", "bin_weight", "battery"]
+  actuators: ["drive_base", "intake"]
+
+permissions:
+  - "navigation"
+  - "intake"
+
+safety_overrides:
+  max_linear_speed_mps: 2.0
+  min_obstacle_stop_m: 0.25
+
+entrypoint:
+  behavior_tree: "behavior_tree.json"
+  script_hook: null

@@ -1,0 +1,57 @@
+schema_version: "2.0"
+robot_id: "warehouse-amr-v1"
+name: "RoboOS Warehouse AMR"
+description: "Heavy mecanum autonomous mobile robot with 360° LiDAR, cargo intake/lift, and conservative safety envelope."
+urdf_ref: null
+
+kinematics:
+  type: "mecanum"
+  footprint_radius_m: 0.45
+  wheel_base_m: 0.58
+  max_climb_height_m: 0.020
+
+capabilities:
+  - "planar_navigation"
+  - "obstacle_avoidance"
+  - "item_collection"
+  - "payload_lift"
+  - "auto_docking"
+  - "status_led"
+  - "speech_bubble"
+
+sensors:
+  - id: "lidar_360"
+    type: "lidar_2d"
+    fov_deg: 360.0
+    max_range_m: 12.0
+    ros2_topic: "/scan"
+  - id: "chassis_imu"
+    type: "imu"
+    ros2_topic: "/imu/data"
+  - id: "payload_scale"
+    type: "bin_weight"
+    max_items: 20
+  - id: "battery_monitor"
+    type: "battery"
+
+actuators:
+  - id: "mecanum_wheels"
+    type: "drive_base"
+    ros2_topic: "/cmd_vel"
+  - id: "payload_intake"
+    type: "intake"
+    pickup_radius_m: 0.85
+  - id: "payload_lift"
+    type: "lift"
+  - id: "chassis_led"
+    type: "rgb_led"
+
+safety_limits:
+  max_linear_speed_mps: 1.60
+  max_reverse_speed_mps: 0.8
+  max_angular_speed_deg_s: 120.0
+  max_turn_per_tick_deg: 25.0
+  min_obstacle_stop_m: 0.35
+  watchdog_timeout_ms: 450
+  critical_battery_dock_pct: 12.0
+  geofence_margin_m: 0.45

@@ -1,0 +1,6 @@
+{
+  "skill_id": "autonomous-sweeper",
+  "map_id": "smart_home",
+  "ticks": 220,
+  "assert_no_error": true
+}

@@ -1,0 +1,24 @@
+schema_version: "2.0"
+id: "perimeter-guard"
+name: "Perimeter Guard"
+version: "1.0.0"
+author: "roboos-core"
+description: "Loops along outer room checkpoints using A* navigation and flashes red alerts when the User enters the restricted zone."
+tags: ["security", "patrol", "indoor", "flagship"]
+
+requirements:
+  kinematics: ["differential_drive", "mecanum"]
+  capabilities: ["planar_navigation", "user_tracking", "status_led"]
+  sensors: ["lidar_2d"]
+  actuators: ["drive_base", "rgb_led"]
+
+permissions:
+  - "navigation"
+
+safety_overrides:
+  max_linear_speed_mps: 2.0
+  min_obstacle_stop_m: 0.25
+
+entrypoint:
+  behavior_tree: "behavior_tree.json"
+  script_hook: null

@@ -1,0 +1,25 @@
+schema_version: "2.0"
+id: "portable-dustbin"
+name: "Portable Dustbin"
+version: "1.0.0"
+author: "roboos-core"
+description: "Follows the User beacon at a safe 1.5m gap, detours for nearby trash, and auto-docks below 20% battery."
+tags: ["cleaning", "following", "indoor", "assistant", "flagship"]
+
+requirements:
+  kinematics: ["differential_drive", "mecanum"]
+  capabilities: ["planar_navigation", "item_collection", "user_tracking"]
+  sensors: ["lidar_2d", "bin_weight", "battery"]
+  actuators: ["drive_base", "intake"]
+
+permissions:
+  - "navigation"
+  - "intake"
+
+safety_overrides:
+  max_linear_speed_mps: 1.8
+  min_obstacle_stop_m: 0.30
+
+entrypoint:
+  behavior_tree: "behavior_tree.json"
+  script_hook: null
